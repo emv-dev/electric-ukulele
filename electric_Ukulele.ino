@@ -38,7 +38,7 @@ void loop() {
   double bandpass = 0;
   double dblPass = 0;
   double oldBandpass = 0;
-  int oldtime = micros();
+  unsigned long oldtime = micros();
   unsigned long oldSampleTime = micros();
   unsigned long sampleTime = micros();
 
@@ -75,20 +75,17 @@ void loop() {
       continue;
     }
 
-    continue;
-
+    // The buffer is full: start refilling it. (Previously a leftover `continue`
+    // skipped this reset, so sampleI ran past fftSize and wrote beyond vReal.)
     sampleI = 0;
-    for(int i = 0; i < fftSize/2; i++){
-      //Serial.println((vReal[i]));
-    }
 
+#ifdef ENABLE_FFT
+    // Spectrum for the LED display; off by default because the transform
+    // stalls the audio passthrough above while it runs.
     FFT.Windowing(vReal, fftSize, FFT_WIN_TYP_BLACKMAN_HARRIS, FFT_FORWARD);
     FFT.Compute(vReal,vImag, fftSize, FFT_FORWARD);
     FFT.ComplexToMagnitude(vReal,vImag, fftSize);
-
-    //print results
-    
-    
+#endif
   }
 }
 
