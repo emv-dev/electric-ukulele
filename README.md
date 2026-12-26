@@ -4,6 +4,8 @@ Firmware for my electric ukulele project (2019). An Adafruit Feather with a Prop
 FeatherWing reads a pickup microphone, filters the signal on the microcontroller, and plays
 it through the wing's amplifier via the DAC, with a 15-LED NeoPixel strip for effects.
 
+![Signal chain: pickup mic into the ADC, a low-pass near 3.2 kHz, two high-pass stages that block DC, then the DAC, the Prop-Maker amplifier and the speaker. An optional 256-point FFT of the filtered signal drives 15 NeoPixels](docs/signal_chain.png)
+
 ## What the firmware does
 
 - **Signal chain:** a first-order low-pass followed by two first-order high-pass stages,
